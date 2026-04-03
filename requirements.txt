@@ -1,0 +1,25 @@
+# -----------------------------------------------------------------------
+# Anti-Cheating AI Microservice — requirements.txt
+# Tested with Python 3.10
+# -----------------------------------------------------------------------
+
+# Web framework
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9         # required for File() uploads
+
+# Computer vision
+opencv-python-headless>=4.9.0   # headless: no GUI deps, works in Docker
+mediapipe>=0.10.9,<=0.10.14       # Face detection + Face Mesh + Iris landmarks (solutions API)
+
+# Object detection
+ultralytics>=8.2.0              # YOLOv8 — auto-downloads yolov8n.pt on first run
+
+# PyTorch CPU (light; GPU builds auto-selected on GPU hosts)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2.0
+torchvision>=0.17.0
+
+# Utilities
+numpy>=1.24.0,<2.0.0            # pinned below 2.0.0 for mediapipe compatibility
+Pillow>=10.0.0

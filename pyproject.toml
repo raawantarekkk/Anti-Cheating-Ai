@@ -1,0 +1,6 @@
+[tool.pyright]
+include = ["."]
+extraPaths = ["."]
+
+[tool.pyre]
+source_directories = ["."]
